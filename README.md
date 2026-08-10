@@ -29,14 +29,24 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 ## 📸 Screenshots & UI Preview
 
 **1. Authentication** 
-!(register.jpg)
-!(login.jpg)
+
+<img width="1920" height="1020" alt="register" src="https://github.com/user-attachments/assets/c8186d0a-1893-454a-bf83-340d86dbf3ec" />
+
+
+<img width="1920" height="1020" alt="login" src="https://github.com/user-attachments/assets/88b1b228-0374-4f51-a850-7c996669ce80" />
+
 **2. HR Dashboard Overview** | **Department Distribution**
-!(HR-dashboard.jpg)
+
+<img width="1920" height="1020" alt="HR-dashboard" src="https://github.com/user-attachments/assets/6eaef87a-5870-4114-955d-cd8c5c855154" />
+
 **3. Protected Employee Directory** 
-!(employee-directory.jpg)
+
+<img width="1920" height="1020" alt="employee-directory" src="https://github.com/user-attachments/assets/678de04d-889f-42b0-952f-44b3f4387b41" />
+
 **4. AI Assistant & Hybrid RAG Chat** 
-!(rag-assitant.jpg)
+
+<img width="1920" height="1020" alt="rag-assitant" src="https://github.com/user-attachments/assets/2cb945c4-c02c-4264-b78f-f3db47e92320" />
+
 ---
 
 ## 🛠️ Technology Stack
