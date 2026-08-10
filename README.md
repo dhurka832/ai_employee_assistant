@@ -26,7 +26,7 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 
 ---
 
-## 📸 Screenshots & UI Preview
+## 📸 Screenshots 
 
 **1. Authentication** 
 
