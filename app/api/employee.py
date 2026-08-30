@@ -23,33 +23,29 @@ router = APIRouter(
 
 @router.post("/", response_model=EmployeeResponse, status_code=201)
 def add_employee(employee: EmployeeCreate, db: Session = Depends(get_db)):
-    """Create a new employee record."""
     return create_employee(db, employee)
 
 @router.get("/", response_model=List[EmployeeResponse])
 def get_employees(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    """Get list of employees with pagination."""
     return get_all_employees(db, skip=skip, limit=limit)
 
 @router.get("/stats")
 def get_stats(db: Session = Depends(get_db)):
-    """Get summary statistics for HR Dashboard."""
     return get_employee_stats(db)
 
 @router.get("/search", response_model=EmployeeListResponse)
 def search_employees(
-    query: Optional[str] = Query(None, description="General search term across name, email, department, designation"),
-    department: Optional[str] = Query(None, description="Filter by department"),
-    designation: Optional[str] = Query(None, description="Filter by designation"),
-    min_salary: Optional[float] = Query(None, description="Minimum salary filter"),
-    max_salary: Optional[float] = Query(None, description="Maximum salary filter"),
-    min_experience: Optional[int] = Query(None, description="Minimum experience (years)"),
-    max_experience: Optional[int] = Query(None, description="Maximum experience (years)"),
+    query: Optional[str] = Query(None),
+    department: Optional[str] = Query(None),
+    designation: Optional[str] = Query(None),
+    min_salary: Optional[float] = Query(None),
+    max_salary: Optional[float] = Query(None),
+    min_experience: Optional[int] = Query(None),
+    max_experience: Optional[int] = Query(None),
     skip: int = 0,
     limit: int = 100,
     db: Session = Depends(get_db)
 ):
-    """Structured multi-parameter search for HR users."""
     return search_employees_advanced(
         db,
         query=query,
@@ -65,7 +61,6 @@ def search_employees(
 
 @router.get("/{employee_id}", response_model=EmployeeResponse)
 def get_employee(employee_id: int, db: Session = Depends(get_db)):
-    """Get single employee details by ID."""
     employee = get_employee_by_id(db, employee_id)
     if not employee:
         raise HTTPException(status_code=404, detail="Employee not found")
@@ -73,17 +68,14 @@ def get_employee(employee_id: int, db: Session = Depends(get_db)):
 
 @router.get("/search/name/{name}", response_model=List[EmployeeResponse])
 def search_employee(name: str, db: Session = Depends(get_db)):
-    """Legacy helper route: Search employee by name."""
     return search_employee_by_name(db, name)
 
 @router.get("/department/{department}", response_model=List[EmployeeResponse])
 def get_department_employees(department: str, db: Session = Depends(get_db)):
-    """Legacy helper route: Search employees by department."""
     return search_by_department(db, department)
 
 @router.put("/{employee_id}", response_model=EmployeeResponse)
 def update_employee_record(employee_id: int, employee_data: EmployeeUpdate, db: Session = Depends(get_db)):
-    """Update employee details."""
     updated = update_employee(db, employee_id, employee_data)
     if not updated:
         raise HTTPException(status_code=404, detail="Employee not found")
@@ -91,7 +83,6 @@ def update_employee_record(employee_id: int, employee_data: EmployeeUpdate, db: 
 
 @router.delete("/{employee_id}")
 def remove_employee(employee_id: int, db: Session = Depends(get_db)):
-    """Delete employee record."""
     success = delete_employee(db, employee_id)
     if not success:
         raise HTTPException(status_code=404, detail="Employee not found")

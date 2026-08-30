@@ -1,13 +1,13 @@
-from fastapi import APIRouter, Depends, Body
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import Optional
 from app.core.database import get_db
-from app.services.hybrid_service import hybrid_chat
+from app.services.chat_service import process_sql_chat
 
 router = APIRouter(
     prefix="/chat",
-    tags=["Employee Assistant"]
+    tags=["SQL Employee Assistant"]
 )
 
 class ChatRequest(BaseModel):
@@ -23,4 +23,4 @@ def chat(
     if not query_str:
         return {"error": "Question parameter is required."}
         
-    return hybrid_chat(db, query_str)
+    return process_sql_chat(db, query_str)

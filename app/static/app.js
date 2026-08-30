@@ -1,7 +1,4 @@
-// HR AI Assistant & Authentication JavaScript Application
-
-let currentUser = null;
-let authToken = localStorage.getItem('access_token');
+let sessionToken = localStorage.getItem('auth_token');
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -9,11 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupEventListeners();
 });
 
-// Theme Management
 function initTheme() {
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const currentTheme = localStorage.getItem('theme') || 'dark';
-
     document.documentElement.setAttribute('data-bs-theme', currentTheme);
     updateThemeIcon(currentTheme);
 
@@ -34,29 +29,12 @@ function updateThemeIcon(theme) {
     }
 }
 
-// -------------------------------------------------------------
-// AUTHENTICATION MANAGEMENT
-// -------------------------------------------------------------
-async function checkAuthSession() {
-    authToken = localStorage.getItem('access_token');
-    if (!authToken) {
+function checkAuthSession() {
+    sessionToken = localStorage.getItem('auth_token');
+    if (!sessionToken) {
         showAuthScreen();
-        return;
-    }
-
-    try {
-        const res = await fetch('/auth/me', {
-            headers: { 'Authorization': `Bearer ${authToken}` }
-        });
-        if (res.ok) {
-            currentUser = await res.json();
-            showMainAppScreen();
-        } else {
-            handleLogout();
-        }
-    } catch (err) {
-        console.error('Session verification error:', err);
-        showAuthScreen();
+    } else {
+        showMainAppScreen();
     }
 }
 
@@ -68,26 +46,8 @@ function showAuthScreen() {
 function showMainAppScreen() {
     document.getElementById('authView').classList.add('d-none');
     document.getElementById('mainAppView').classList.remove('d-none');
-
-    // Update User Profile Navigation
-    if (currentUser) {
-        const initials = currentUser.full_name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
-        document.getElementById('userAvatar').innerText = initials || 'HR';
-        document.getElementById('userNameLabel').innerText = currentUser.full_name;
-        document.getElementById('userRoleLabel').innerText = currentUser.role || 'HR Specialist';
-        document.getElementById('dropdownUserName').innerText = currentUser.full_name;
-        document.getElementById('dropdownUserEmail').innerText = currentUser.email;
-    }
-
     loadDashboardStats();
     loadEmployeeTable();
-}
-
-function handleLogout() {
-    localStorage.removeItem('access_token');
-    authToken = null;
-    currentUser = null;
-    showAuthScreen();
 }
 
 function togglePasswordVisibility(inputId, btn) {
@@ -103,31 +63,24 @@ function togglePasswordVisibility(inputId, btn) {
 }
 
 function fillDemoCredentials() {
-    document.getElementById('loginEmail').value = 'hr.admin@company.com';
-    document.getElementById('loginPassword').value = 'admin@123';
+    document.getElementById('loginEmail').value = 'hr.admin@gmail.com';
+    document.getElementById('loginPassword').value = 'hr.admin@123';
 }
 
-function showAuthAlert(msg) {
-    const alertBox = document.getElementById('authAlert');
-    alertBox.innerText = msg;
-    alertBox.classList.remove('d-none');
+function handleLogout() {
+    localStorage.removeItem('auth_token');
+    sessionToken = null;
+    showAuthScreen();
 }
 
-function hideAuthAlert() {
-    const alertBox = document.getElementById('authAlert');
-    alertBox.classList.add('d-none');
-}
-
-// -------------------------------------------------------------
-// EVENT LISTENERS
-// -------------------------------------------------------------
 function setupEventListeners() {
-    // Login Form Submit
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            hideAuthAlert();
+            const alertBox = document.getElementById('authAlert');
+            alertBox.classList.add('d-none');
+
             const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
 
@@ -137,26 +90,38 @@ function setupEventListeners() {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
                 });
+
                 const data = await res.json();
                 if (!res.ok) {
-                    showAuthAlert(data.detail || 'Login failed.');
+                    alertBox.innerText = data.detail || 'Login failed.';
+                    alertBox.classList.remove('d-none');
                     return;
                 }
-                localStorage.setItem('access_token', data.access_token);
-                currentUser = data.user;
+
+                localStorage.setItem('auth_token', data.token);
+                sessionToken = data.token;
+                
+                const userNameBadge = document.getElementById('userNameBadge');
+                if (userNameBadge && data.user) {
+                    userNameBadge.innerText = data.user.full_name;
+                }
+
                 showMainAppScreen();
+
             } catch (err) {
-                showAuthAlert('Server error during login.');
+                alertBox.innerText = 'Server error during login.';
+                alertBox.classList.remove('d-none');
             }
         });
     }
 
-    // Register Form Submit
     const registerForm = document.getElementById('registerForm');
     if (registerForm) {
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            hideAuthAlert();
+            const alertBox = document.getElementById('authAlert');
+            alertBox.classList.add('d-none');
+
             const full_name = document.getElementById('regFullName').value.trim();
             const email = document.getElementById('regEmail').value.trim();
             const password = document.getElementById('regPassword').value;
@@ -165,14 +130,16 @@ function setupEventListeners() {
                 const res = await fetch('/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ full_name, email, role: "HR Specialist", password })
+                    body: JSON.stringify({ full_name, email, password })
                 });
+
                 const data = await res.json();
                 if (!res.ok) {
-                    showAuthAlert(data.detail || 'Registration failed.');
+                    alertBox.innerText = data.detail || 'Registration failed.';
+                    alertBox.classList.remove('d-none');
                     return;
                 }
-                // Auto login after successful registration
+
                 const loginRes = await fetch('/auth/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -180,21 +147,26 @@ function setupEventListeners() {
                 });
                 const loginData = await loginRes.json();
                 if (loginRes.ok) {
-                    localStorage.setItem('access_token', loginData.access_token);
-                    currentUser = loginData.user;
+                    localStorage.setItem('auth_token', loginData.token);
+                    sessionToken = loginData.token;
+                    const userNameBadge = document.getElementById('userNameBadge');
+                    if (userNameBadge && loginData.user) {
+                        userNameBadge.innerText = loginData.user.full_name;
+                    }
                     showMainAppScreen();
                 } else {
                     alert('Registration successful! Please log in.');
                     const loginTab = new bootstrap.Tab(document.getElementById('login-tab'));
                     loginTab.show();
                 }
+
             } catch (err) {
-                showAuthAlert('Server error during registration.');
+                alertBox.innerText = 'Server error during registration.';
+                alertBox.classList.remove('d-none');
             }
         });
     }
 
-    // HR Filter Form
     const hrFilterForm = document.getElementById('hrFilterForm');
     if (hrFilterForm) {
         hrFilterForm.addEventListener('submit', (e) => {
@@ -203,34 +175,20 @@ function setupEventListeners() {
         });
     }
 
-    // Employee Add/Edit Form
     const employeeForm = document.getElementById('employeeForm');
     if (employeeForm) {
         employeeForm.addEventListener('submit', handleSaveEmployee);
     }
 
-    // Chat Form
     const chatForm = document.getElementById('chatForm');
     if (chatForm) {
         chatForm.addEventListener('submit', handleSendChatMessage);
     }
 }
 
-// Helper headers for API requests
-function getAuthHeaders() {
-    const headers = { 'Content-Type': 'application/json' };
-    if (authToken) {
-        headers['Authorization'] = `Bearer ${authToken}`;
-    }
-    return headers;
-}
-
-// -------------------------------------------------------------
-// HR DASHBOARD & STATS
-// -------------------------------------------------------------
 async function loadDashboardStats() {
     try {
-        const res = await fetch('/employees/stats', { headers: getAuthHeaders() });
+        const res = await fetch('/employees/stats');
         if (!res.ok) return;
         const stats = await res.json();
 
@@ -264,15 +222,10 @@ async function loadDashboardStats() {
                 </div>
             `;
         }).join('');
-
     } catch (err) {
-        console.error('Failed to load stats:', err);
     }
 }
 
-// -------------------------------------------------------------
-// EMPLOYEE DIRECTORY & SEARCH
-// -------------------------------------------------------------
 async function loadEmployeeTable() {
     const tableBody = document.getElementById('employeeTableBody');
     tableBody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-5"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading records...</td></tr>`;
@@ -295,7 +248,7 @@ async function loadEmployeeTable() {
     if (max_experience) params.append('max_experience', max_experience);
 
     try {
-        const res = await fetch(`/employees/search?${params.toString()}`, { headers: getAuthHeaders() });
+        const res = await fetch(`/employees/search?${params.toString()}`);
         if (!res.ok) throw new Error('Failed to fetch employees');
         const data = await res.json();
 
@@ -327,7 +280,6 @@ async function loadEmployeeTable() {
         `).join('');
 
     } catch (err) {
-        console.error('Error loading employees:', err);
         tableBody.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">Error loading data.</td></tr>`;
     }
 }
@@ -337,9 +289,6 @@ function resetHRFilters() {
     loadEmployeeTable();
 }
 
-// -------------------------------------------------------------
-// ADD / EDIT / DELETE EMPLOYEE
-// -------------------------------------------------------------
 function openAddEmployeeModal() {
     document.getElementById('employeeModalTitle').innerText = 'Add New Employee';
     document.getElementById('employeeForm').reset();
@@ -379,7 +328,7 @@ async function handleSaveEmployee(e) {
     try {
         const res = await fetch(url, {
             method: method,
-            headers: getAuthHeaders(),
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
 
@@ -396,7 +345,6 @@ async function handleSaveEmployee(e) {
         loadEmployeeTable();
         loadDashboardStats();
     } catch (err) {
-        console.error('Save employee failed:', err);
         alert('Failed to save employee.');
     }
 }
@@ -405,7 +353,7 @@ async function deleteEmployeeRecord(id) {
     if (!confirm(`Are you sure you want to delete employee record #${id}?`)) return;
 
     try {
-        const res = await fetch(`/employees/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+        const res = await fetch(`/employees/${id}`, { method: 'DELETE' });
         if (res.ok) {
             loadEmployeeTable();
             loadDashboardStats();
@@ -413,13 +361,10 @@ async function deleteEmployeeRecord(id) {
             alert('Failed to delete employee record.');
         }
     } catch (err) {
-        console.error('Delete failed:', err);
+        alert('Delete failed.');
     }
 }
 
-// -------------------------------------------------------------
-// AI CHAT ASSISTANT
-// -------------------------------------------------------------
 function sendSampleQuery(queryText) {
     document.getElementById('chatInput').value = queryText;
     const chatTabBtn = document.getElementById('tab-chat-btn');
@@ -442,23 +387,23 @@ async function handleSendChatMessage(e) {
     try {
         const res = await fetch('/chat/', {
             method: 'POST',
-            headers: getAuthHeaders(),
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question: question })
         });
 
         removeMessage(typingId);
 
         if (!res.ok) {
-            appendAssistantMessage("Sorry, an error occurred while processing your request.", "error", []);
+            appendAssistantMessage("Sorry, an error occurred while processing your query.", "");
             return;
         }
 
         const data = await res.json();
-        appendAssistantMessage(data.answer, data.type, data.sources, data.generated_sql);
+        appendAssistantMessage(data.answer, data.generated_sql);
 
     } catch (err) {
         removeMessage(typingId);
-        appendAssistantMessage("Could not connect to backend server.", "error", []);
+        appendAssistantMessage("Could not connect to backend server.", "");
     }
 }
 
@@ -501,34 +446,12 @@ function removeMessage(id) {
     if (el) el.remove();
 }
 
-function appendAssistantMessage(answerText, type, sources = [], generatedSql = '') {
+function appendAssistantMessage(answerText, generatedSql = '') {
     const chatMessages = document.getElementById('chatMessages');
     const msgDiv = document.createElement('div');
     msgDiv.className = 'd-flex gap-3 mb-4';
 
-    let badgeClass = 'bg-secondary';
-    let badgeText = type ? type.toUpperCase() : 'ASSISTANT';
-    if (type === 'employee') { badgeClass = 'bg-primary'; badgeText = 'EMPLOYEE DB'; }
-    else if (type === 'policy') { badgeClass = 'bg-info text-dark'; badgeText = 'POLICY RAG'; }
-    else if (type === 'hybrid') { badgeClass = 'bg-success'; badgeText = 'HYBRID AI'; }
-
     const formattedHtml = typeof marked !== 'undefined' ? marked.parse(answerText) : escapeHtml(answerText);
-
-    let sourcesHtml = '';
-    if (sources && sources.length > 0) {
-        sourcesHtml = `
-            <div class="mt-3 pt-2 border-top">
-                <div class="small fw-bold text-info mb-2"><i class="bi bi-file-earmark-text me-1"></i> Verified Sources:</div>
-                <div class="d-flex flex-wrap gap-2">
-                    ${sources.map(s => `
-                        <div class="source-card rounded-3 p-2 small">
-                            <i class="bi bi-file-pdf text-danger me-1"></i> <strong>${escapeHtml(s.source)}</strong> (Page ${s.page})
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-        `;
-    }
 
     let sqlHtml = '';
     if (generatedSql) {
@@ -548,13 +471,12 @@ function appendAssistantMessage(answerText, type, sources = [], generatedSql = '
         </div>
         <div class="bot-bubble p-3 max-mw-80">
             <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge ${badgeClass} rounded-pill">${badgeText}</span>
+                <span class="badge bg-primary rounded-pill">SQL ENGINE</span>
             </div>
             <div class="markdown-body mb-0">
                 ${formattedHtml}
             </div>
             ${sqlHtml}
-            ${sourcesHtml}
         </div>
     `;
 

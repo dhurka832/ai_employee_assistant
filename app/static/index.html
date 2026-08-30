@@ -3,42 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HR AI Assistant - HR Portal</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>Employee AI Assistant</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Marked Markdown Parser -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <!-- AUTH VIEW CONTAINER: MINIMAL MODERN 2-COLUMN LAYOUT -->
     <div id="authView" class="min-vh-100 d-flex align-items-center justify-content-center bg-body-secondary py-5">
         <div class="container max-mw-1100">
             <div class="row g-5 align-items-center">
-                
-                <!-- LEFT COLUMN: MINIMAL CLEAN PROJECT INFO -->
                 <div class="col-12 col-lg-6">
                     <div class="pe-lg-4">
-                        <!-- Brand Header -->
                         <div class="d-flex align-items-center gap-2 mb-4">
                             <div class="brand-logo p-2 bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
                                 <i class="bi bi-robot fs-5"></i>
                             </div>
-                            <span class="fw-bold fs-5 tracking-tight">HR AI Assistant</span>
+                            <span class="fw-bold fs-5 tracking-tight">Employee AI Assistant</span>
                         </div>
                         
                         <h1 class="display-5 fw-extrabold mb-3 lh-sm">
-                            HR Intelligence, <span class="text-primary">Simplified.</span>
+                            Employee Intelligence, <span class="text-primary">Simplified.</span>
                         </h1>
                         <p class="lead text-body-secondary mb-4 fs-6">
-                            Instantly query employee database records and retrieve policy documents using our hybrid AI engine.
+                            Instantly query employee database records and filter staff metrics using our AI engine.
                         </p>
-
-                        <!-- Clean Minimal Features -->
                         <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
                             <li class="d-flex align-items-center gap-3">
                                 <i class="bi bi-check-circle-fill text-primary fs-5"></i>
@@ -50,29 +40,25 @@
                             <li class="d-flex align-items-center gap-3">
                                 <i class="bi bi-check-circle-fill text-primary fs-5"></i>
                                 <div>
-                                    <strong class="d-block fw-semibold text-body">Vector Policy RAG</strong>
-                                    <span class="small text-body-secondary">Query leave and refund policies with source citations.</span>
+                                    <strong class="d-block fw-semibold text-body">Smart Text-to-SQL Engine</strong>
+                                    <span class="small text-body-secondary">Automated query classification and context synthesis.</span>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center gap-3">
                                 <i class="bi bi-check-circle-fill text-primary fs-5"></i>
                                 <div>
-                                    <strong class="d-block fw-semibold text-body">Smart Text-to-SQL Engine</strong>
-                                    <span class="small text-body-secondary">Automated query classification and context synthesis.</span>
+                                    <strong class="d-block fw-semibold text-body">Real-Time Employee Analytics</strong>
+                                    <span class="small text-body-secondary">Live metrics, average salaries, and department distribution.</span>
                                 </div>
                             </li>
                         </ul>
-
-
                     </div>
                 </div>
 
-                <!-- RIGHT COLUMN: SLEEK MINIMAL LOGIN / REGISTER CARD -->
                 <div class="col-12 col-lg-6">
                     <div class="card border-0 shadow-lg rounded-4 auth-card overflow-hidden">
                         <div class="card-body p-4 p-sm-5">
                             
-                            <!-- Minimal Tab Switcher -->
                             <ul class="nav nav-pills nav-justified bg-body-tertiary p-1 rounded-3 mb-4" id="authTabs" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link active fw-semibold rounded-3 py-2" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-pane" type="button" role="tab">
@@ -86,12 +72,10 @@
                                 </li>
                             </ul>
 
-                            <!-- Alert Banner -->
-                            <div id="authAlert" class="alert alert-danger d-none rounded-3 py-2 small mb-3" role="alert"></div>
+                            <div id="authAlert" class="alert alert-danger d-none rounded-3 py-2 small mb-3"></div>
 
                             <div class="tab-content" id="authTabContent">
                                 
-                                <!-- LOGIN FORM -->
                                 <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
                                     <form id="loginForm">
                                         <div class="form-floating mb-3">
@@ -106,19 +90,18 @@
                                             </button>
                                         </div>
 
-                                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold shadow-sm mb-3" id="loginSubmitBtn">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold shadow-sm mb-3">
                                             Sign In
                                         </button>
 
                                         <div class="text-center pt-2 border-top">
                                             <button type="button" class="btn btn-link text-decoration-none small text-body-secondary p-0" onclick="fillDemoCredentials()">
-                                                <i class="bi bi-key-fill text-warning me-1"></i> Fill Demo Credentials (hr.admin@company.com - admin@123)
+                                                <i class="bi bi-key-fill text-warning me-1"></i> Fill Demo Credentials (hr.admin@gmail.com - hr.admin@123)
                                             </button>
                                         </div>
                                     </form>
                                 </div>
 
-                                <!-- REGISTER FORM -->
                                 <div class="tab-pane fade" id="register-pane" role="tabpanel">
                                     <form id="registerForm">
                                         <div class="form-floating mb-3">
@@ -130,14 +113,14 @@
                                             <label for="regEmail">Work Email</label>
                                         </div>
                                         <div class="form-floating mb-3 position-relative">
-                                            <input type="password" class="form-control rounded-3" id="regPassword" placeholder="Password" required minlength="6">
+                                            <input type="password" class="form-control rounded-3" id="regPassword" placeholder="Password" required minlength="4">
                                             <label for="regPassword">Password</label>
                                             <button type="button" class="btn btn-sm text-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0" onclick="togglePasswordVisibility('regPassword', this)">
                                                 <i class="bi bi-eye"></i>
                                             </button>
                                         </div>
 
-                                        <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 fw-semibold shadow-sm" id="regSubmitBtn">
+                                        <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 fw-semibold shadow-sm">
                                             Create Account
                                         </button>
                                     </form>
@@ -152,17 +135,14 @@
         </div>
     </div>
 
-
-    <!-- MAIN APP DASHBOARD VIEW (Shown when logged in) -->
     <div id="mainAppView" class="d-flex flex-column min-vh-100 d-none">
-        <!-- Top Navigation Bar -->
         <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body-tertiary shadow-sm">
             <div class="container-fluid px-4">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" href="#">
                     <div class="brand-icon-wrapper rounded-3 p-2 bg-primary text-white">
                         <i class="bi bi-robot fs-5"></i>
                     </div>
-                    <span>HR AI Assistant</span>
+                    <span>Employee AI Assistant</span>
                 </a>
                 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
@@ -183,7 +163,7 @@
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="tab-chat-btn" data-bs-toggle="tab" data-bs-target="#tab-chat" type="button" role="tab">
-                                <i class="bi bi-chat-left-text me-1"></i> AI Assistant Chat
+                                <i class="bi bi-chat-left-text me-1"></i> SQL AI Assistant
                             </button>
                         </li>
                     </ul>
@@ -193,40 +173,21 @@
                             <i class="bi bi-moon-stars" id="themeIcon"></i>
                         </button>
 
-                        <!-- User Profile Dropdown -->
-                        <div class="dropdown">
-                            <button class="btn btn-body-tertiary border rounded-pill d-flex align-items-center gap-2 px-3 py-1 dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width:32px; height:32px;" id="userAvatar">
-                                    HR
-                                </div>
-                                <div class="text-start d-none d-sm-block">
-                                    <div class="fw-semibold small leading-tight" id="userNameLabel">User Name</div>
-                                    <div class="text-body-secondary extra-small" style="font-size:0.75rem;" id="userRoleLabel">HR Specialist</div>
-                                </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3" id="userNameBadge">HR Admin</span>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="handleLogout()">
+                                <i class="bi bi-box-arrow-right me-1"></i> Log Out
                             </button>
-                            <ul class="dropdown-menu dropdown-menu-end rounded-3 shadow border-0 mt-2">
-                                <li class="px-3 py-2 border-bottom">
-                                    <div class="fw-bold" id="dropdownUserName">User Name</div>
-                                    <div class="text-body-secondary small" id="dropdownUserEmail">email@company.com</div>
-                                </li>
-                                <li>
-                                    <button class="dropdown-menu-item dropdown-item text-danger py-2" onclick="handleLogout()">
-                                        <i class="bi bi-box-arrow-right me-2"></i> Log Out
-                                    </button>
-                                </li>
-                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- Main Dashboard Content -->
         <main class="flex-grow-1 p-4 bg-body-secondary bg-opacity-25">
             <div class="container-fluid max-mw-1400">
                 <div class="tab-content" id="mainTabContent">
 
-                    <!-- TAB 1: HR DASHBOARD -->
                     <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <div>
@@ -238,7 +199,6 @@
                             </button>
                         </div>
 
-                        <!-- Stats Cards Grid -->
                         <div class="row g-4 mb-4">
                             <div class="col-12 col-sm-6 col-xl-3">
                                 <div class="card h-100 border-0 shadow-sm rounded-4 stat-card border-start border-4 border-primary">
@@ -294,7 +254,6 @@
                             </div>
                         </div>
 
-                        <!-- Department Breakdown & Insights -->
                         <div class="row g-4">
                             <div class="col-12">
                                 <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -311,7 +270,6 @@
                         </div>
                     </div>
 
-                    <!-- TAB 2: EMPLOYEE DIRECTORY & SEARCH -->
                     <div class="tab-pane fade" id="tab-directory" role="tabpanel">
                         <div class="card border-0 shadow-sm rounded-4 mb-4">
                             <div class="card-body p-4">
@@ -357,7 +315,6 @@
                             </div>
                         </div>
 
-                        <!-- Data Table Card -->
                         <div class="card border-0 shadow-sm rounded-4">
                             <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
                                 <h5 class="fw-bold mb-0">Employee Records (<span id="empCountLabel">0</span>)</h5>
@@ -391,10 +348,8 @@
                         </div>
                     </div>
 
-                    <!-- TAB 3: AI CHAT ASSISTANT -->
                     <div class="tab-pane fade" id="tab-chat" role="tabpanel">
                         <div class="row g-4">
-                            <!-- Left Sidebar: Sample Prompts -->
                             <div class="col-12 col-lg-3">
                                 <div class="card border-0 shadow-sm rounded-4 h-100">
                                     <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 fw-bold">
@@ -407,17 +362,16 @@
                                         <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Who has salary greater than 70000?')">
                                             <i class="bi bi-database me-1 text-primary"></i> "Who has salary > $70,000?"
                                         </button>
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('What is the employee refund policy?')">
-                                            <i class="bi bi-file-earmark-pdf me-1 text-info"></i> "What is the refund policy?"
+                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Show employees with experience greater than 5 years')">
+                                            <i class="bi bi-database me-1 text-primary"></i> "Experience > 5 years"
                                         </button>
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('List employees in Sales and explain their leave benefits')">
-                                            <i class="bi bi-layers me-1 text-success"></i> "List Sales staff & leave benefits"
+                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Show total headcount by department')">
+                                            <i class="bi bi-database me-1 text-primary"></i> "Headcount by department"
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Chat Main Workspace -->
                             <div class="col-12 col-lg-9">
                                 <div class="card border-0 shadow-sm rounded-4 d-flex flex-column chat-card">
                                     <div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
@@ -427,7 +381,7 @@
                                             </div>
                                             <div>
                                                 <h6 class="fw-bold mb-0">AI Assistant Workspace</h6>
-                                                <small class="text-body-secondary">Hybrid RAG + Text-to-SQL Engine</small>
+                                                <small class="text-body-secondary">Text-to-SQL Database Engine</small>
                                             </div>
                                         </div>
                                         <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="clearChatHistory()">
@@ -435,22 +389,20 @@
                                         </button>
                                     </div>
 
-                                    <!-- Chat Messages Container -->
                                     <div class="card-body p-4 flex-grow-1 overflow-auto chat-messages" id="chatMessages">
                                         <div class="d-flex gap-3 mb-4">
                                             <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
                                                 <i class="bi bi-robot"></i>
                                             </div>
                                             <div class="message-content bg-body-tertiary p-3 rounded-4 border max-mw-80">
-                                                <p class="mb-0">Hello HR Team! I am your AI Employee Assistant. You can ask me to search employee data, check policy documentation, or perform hybrid queries.</p>
+                                                <p class="mb-0">Hello! I am your SQL AI Employee Assistant. Ask me any question about employee records in natural language!</p>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <!-- Chat Input Bar -->
                                     <div class="card-footer bg-transparent border-top p-3">
                                         <form id="chatForm" class="d-flex gap-2 align-items-center">
-                                            <input type="text" class="form-control form-control-lg rounded-pill px-4" id="chatInput" placeholder="Ask about employee details or company policy..." autocomplete="off">
+                                            <input type="text" class="form-control form-control-lg rounded-pill px-4" id="chatInput" placeholder="Ask about employee records (e.g., salaries, departments, experience)..." autocomplete="off">
                                             <button type="submit" class="btn btn-primary btn-lg rounded-circle p-3 d-flex align-items-center justify-content-center shadow-sm" style="width:50px; height:50px;" id="sendBtn">
                                                 <i class="bi bi-send-fill"></i>
                                             </button>
@@ -466,7 +418,6 @@
         </main>
     </div>
 
-    <!-- EMPLOYEE ADD/EDIT MODAL -->
     <div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-4 border-0 shadow">
@@ -514,8 +465,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/static/app.js"></script>
 </body>

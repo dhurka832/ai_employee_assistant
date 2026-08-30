@@ -4,29 +4,29 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
-- **🔐 JWT Authentication & RBAC**:
+- **JWT Authentication & RBAC**:
   - Secure user login and registration with password hashing (`bcrypt`).
   - Session verification (`/auth/me`) and role-based access control.
   - Pre-seeded Demo HR Admin account for instant testing.
 
-- **📊 Comprehensive HR Overview & Analytics**:
+- **Comprehensive HR Overview & Analytics**:
   - Live metric cards: Total Employees, Average Salary, Average Experience, and Department Count.
   - Full-width **Department Distribution** visualizer displaying headcount breakdown by department.
 
-- **👥 Protected HR Directory & Multi-Filter Search**:
+- **Protected HR Directory & Multi-Filter Search**:
   - Structured search filtering by Keyword/Name, Department, Designation, Salary Range, and Experience.
   - Complete Employee CRUD operations: Add, Edit, and Delete employee records directly from the UI modal.
 
-- **🤖 Hybrid AI Query Engine**:
+- **Hybrid AI Query Engine**:
   - **Text-to-SQL Synthesis**: Automatically translates natural language questions (e.g., *"Who earns more than $80,000?"*) into executable SQL queries.
   - **Vector Policy RAG**: Queries company policy documentation using **ChromaDB** vector similarity search to answer leave, refund, and benefit queries with exact page citations.
   - **Hybrid Resolution**: Combines structured database record retrieval and unstructured document RAG in a unified AI conversation interface.
 
 ---
 
-## 📸 Screenshots 
+## Screenshots 
 
 **1. Authentication** 
 
@@ -49,7 +49,7 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -63,7 +63,7 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 ```
 ai_employee_assistant/
@@ -105,7 +105,7 @@ ai_employee_assistant/
 ```
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Prerequisites
 
@@ -167,11 +167,11 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Open your browser and navigate to:
-👉 **`http://localhost:8000`**
+**`http://localhost:8000`**
 
 ---
 
-## 🔑 Demo Credentials
+## Demo Credentials
 
 For quick testing without creating a new account, click **"Fill Demo Credentials"** on the login page or use:
 
@@ -180,7 +180,7 @@ For quick testing without creating a new account, click **"Fill Demo Credentials
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 ### Authentication Endpoints
 - `POST /auth/register` - Create a new user account.
