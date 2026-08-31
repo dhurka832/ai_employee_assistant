@@ -1,51 +1,31 @@
-# HR AI Assistant - Employee Intelligence & Policy RAG Platform
+# Employee AI Assistant - Employee Intelligence Platform
 
-A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama-3.3**, **ChromaDB**, and **Bootstrap 5**. The application integrates JWT-authenticated employee database management with an intelligent Hybrid AI Engine capable of natural language Text-to-SQL queries and vector document Retrieval-Augmented Generation (RAG).
+A modern, full-stack Employee Management & Employee Intelligence Platform powered by **FastAPI**, **Groq Llama-3.3**, **SQLAlchemy**, and **Bootstrap 5**. The application integrates authenticated employee database management with an intelligent AI Engine capable of synthesizing natural language Text-to-SQL queries in real time.
 
 ---
 
 ## Key Features
 
-- **JWT Authentication & RBAC**:
-  - Secure user login and registration with password hashing (`bcrypt`).
-  - Session verification (`/auth/me`) and role-based access control.
-  - Pre-seeded Demo HR Admin account for instant testing.
+- **Streamlined Authentication**:
+  - Secure login interface with session verification (`/auth/me`).
+  - Pre-seeded Demo Admin account for instant testing.
 
-- **Comprehensive HR Overview & Analytics**:
-  - Live metric cards: Total Employees, Average Salary, Average Experience, and Department Count.
-  - Full-width **Department Distribution** visualizer displaying headcount breakdown by department.
+- **Real-Time Analytics**:
+  - Live metric cards: Total Headcount, Average Salary, Average Experience, and Active Department Count.
+  - Visual **Department Distribution** headcount progress bar breakdown.
 
-- **Protected HR Directory & Multi-Filter Search**:
+- **Protected Employee Directory & Multi-Filter Search**:
   - Structured search filtering by Keyword/Name, Department, Designation, Salary Range, and Experience.
-  - Complete Employee CRUD operations: Add, Edit, and Delete employee records directly from the UI modal.
+  - Complete Employee CRUD operations: Add, Edit, and Delete employee records with instant UI updates.
 
-- **Hybrid AI Query Engine**:
-  - **Text-to-SQL Synthesis**: Automatically translates natural language questions (e.g., *"Who earns more than $80,000?"*) into executable SQL queries.
-  - **Vector Policy RAG**: Queries company policy documentation using **ChromaDB** vector similarity search to answer leave, refund, and benefit queries with exact page citations.
-  - **Hybrid Resolution**: Combines structured database record retrieval and unstructured document RAG in a unified AI conversation interface.
+- **Natural Language Text-to-SQL AI Assistant**:
+  - **Text-to-SQL Synthesis**: Automatically translates natural language questions (e.g., *"Who earns more than $70,000?"*, *"Show headcount by department"*) into valid SQL SELECT queries.
+  - **Automated Data Summarization**: Executes queries dynamically against SQLite database and synthesizes natural language answers using Groq Llama-3.3.
+  - **Chat History Persistence**: Logs chat sessions with options to view executed SQL queries or clear chat history.
 
----
-
-## Screenshots 
-
-**1. Authentication** 
-
-<img width="1920" height="1020" alt="register" src="https://github.com/user-attachments/assets/c8186d0a-1893-454a-bf83-340d86dbf3ec" />
-
-
-<img width="1920" height="1020" alt="login" src="https://github.com/user-attachments/assets/88b1b228-0374-4f51-a850-7c996669ce80" />
-
-**2. HR Dashboard Overview** | **Department Distribution**
-
-<img width="1920" height="1020" alt="HR-dashboard" src="https://github.com/user-attachments/assets/6eaef87a-5870-4114-955d-cd8c5c855154" />
-
-**3. Protected Employee Directory** 
-
-<img width="1920" height="1020" alt="employee-directory" src="https://github.com/user-attachments/assets/678de04d-889f-42b0-952f-44b3f4387b41" />
-
-**4. AI Assistant & Hybrid RAG Chat** 
-
-<img width="1920" height="1020" alt="rag-assitant" src="https://github.com/user-attachments/assets/2cb945c4-c02c-4264-b78f-f3db47e92320" />
+- **Modular Single Page Architecture**:
+  - Separated HTML views (`views/auth.html`, `views/dashboard.html`, `views/directory.html`, `views/chat.html`, `views/modal.html`).
+  - Screen-specific vanilla JavaScript scripts (`js/common.js`, `js/auth.js`, `js/dashboard.js`, `js/directory.js`, `js/chat.js`).
 
 ---
 
@@ -53,14 +33,23 @@ A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama
 
 | Layer | Technology |
 | :--- | :--- |
-| **Backend Framework** | [FastAPI]
-| **AI / LLM Service** | [Groq API] (`llama-3.3-70b-versatile`) 
-| **Vector Store** | [ChromaDB]
-| **Database & ORM** | [SQLAlchemy] (SQLite / PostgreSQL) 
-| **Authentication** | [PyJWT] & [Passlib]
-| **Frontend UI** | HTML5, JavaScript (ES6), [Bootstrap 5], [Bootstrap Icons], [Marked.js]
-| **ASGI Server** | [Uvicorn]
+| **Backend Framework** | [FastAPI] |
+| **AI / LLM Engine** | [Groq API] (`llama-3.3-70b-versatile`) |
+| **Database & ORM** | [SQLAlchemy] (SQLite / PostgreSQL) |
+| **Authentication** | Bearer Token & Session Validation |
+| **Frontend UI** | HTML5, Vanilla JavaScript (ES6), [Bootstrap 5], [Bootstrap Icons], [Marked.js] |
+| **ASGI Server** | [Uvicorn] |
 
+---
+
+## Screenshots 
+
+<p align="center">
+  <img src="screenshots/auth.jpg" alt="Authentication View" width="400"/>
+  <img src="screenshots/dashboard.jpg" alt="Dashboard View" width="400"/>
+  <img src="screenshots/employee-directory.jpg" alt="Employee Directory View" width="400"/>
+  <img src="screenshots/sql-assistant.jpg" alt="SQL Assistant View" width="400"/>
+</p>
 ---
 
 ## Project Architecture
@@ -71,38 +60,44 @@ ai_employee_assistant/
 │   ├── api/                  
 │   │   ├── auth.py
 │   │   ├── chat.py
-│   │   ├── employee.py
-│   │   └── rag_chat.py
+│   │   └── employee.py
 │   ├── core/                 
-│   │   ├── database.py
 │   │   ├── config.py
-│   │   └── security.py
+│   │   ├── database.py
+│   │   └── llm_client.py
 │   ├── models/               
-│   │   ├── user.py
-│   │   ├── employee.py
-│   │   └── chat_history.py
+│   │   ├── chat_history.py
+│   │   └── employee.py
 │   ├── schemas/              
+│   │   └── employee.py
 │   ├── services/             
-│   │   ├── auth_service.py
+│   │   ├── chat_service.py
 │   │   ├── employee_service.py
-│   │   ├── hybrid_service.py
-│   │   ├── rag_service.py
+│   │   ├── query_service.py
 │   │   └── sql_service.py
 │   ├── static/               
+│   │   ├── js/
+│   │   │   ├── auth.js
+│   │   │   ├── chat.js
+│   │   │   ├── common.js
+│   │   │   ├── dashboard.js
+│   │   │   └── directory.js
+│   │   ├── views/
+│   │   │   ├── auth.html
+│   │   │   ├── chat.html
+│   │   │   ├── dashboard.html
+│   │   │   ├── directory.html
+│   │   │   └── modal.html
 │   │   ├── index.html        
-│   │   ├── app.js            
 │   │   └── styles.css        
 │   └── main.py               
-├── docs/
-│   └── screenshots/          
-├── documents/                
-├── vector_store/             
 ├── .env                      
 ├── app.py                    
 ├── pyproject.toml           
 ├── requirements.txt          
 └── README.md                 
 ```
+
 ---
 
 ## Getting Started
@@ -145,11 +140,6 @@ Create or update the `.env` file in the root directory:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=employee_assistant
-DB_USER=postgres
-DB_PASSWORD=your_password
 ```
 
 ### 4. Running the Application
@@ -166,26 +156,24 @@ Alternatively, run with Uvicorn directly:
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open your browser and navigate to:
-**`http://localhost:8000`**
+Open your browser and navigate to **`http://localhost:8000`**.
 
 ---
 
 ## Demo Credentials
 
-For quick testing without creating a new account, click **"Fill Demo Credentials"** on the login page or use:
+For quick testing, click **"Demo"** on the login page or enter:
 
 - **Email**: `hr.admin@company.com`
-- **Password**: `admin@123`
+- **Password**: `hr.admin@123`
 
 ---
 
 ## API Reference
 
 ### Authentication Endpoints
-- `POST /auth/register` - Create a new user account.
-- `POST /auth/login` - Authenticate and retrieve JWT Bearer token.
-- `GET /auth/me` - Fetch currently authenticated user profile.
+- `POST /auth/login` - Authenticate user and retrieve session token.
+- `GET /auth/me` - Fetch authenticated user profile.
 
 ### Employee Management Endpoints
 - `GET /employees/stats` - Retrieve aggregate HR metrics and department counts.
@@ -195,8 +183,4 @@ For quick testing without creating a new account, click **"Fill Demo Credentials
 - `DELETE /employees/{id}` - Delete an employee record.
 
 ### AI Assistant Endpoints
-- `POST /chat/` - Process natural language questions using the Hybrid AI Engine (Text-to-SQL + Vector RAG).
-
----
-
-
+- `POST /chat/` - Process natural language questions using Text-to-SQL AI synthesis.

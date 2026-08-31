@@ -6,27 +6,20 @@ from app.models.chat_history import ChatHistory
 
 def generate_answer_from_sql(question: str, sql_query: str, results: list) -> str:
     if not results:
-        return f"No employee records matched your query in the database."
+        return "No employee records matched your query in the database."
 
-    formatted_rows = []
-    for r in results:
-        formatted_rows.append(", ".join([f"{k}: {v}" for k, v in r.items()]))
+    data_str = "\n".join([", ".join([f"{k}: {v}" for k, v in r.items()]) for r in results])
+    prompt = f"""You are an AI Employee Assistant.
+        Answer the user question concisely using ONLY the SQL query results below.
 
-    data_str = "\n".join(formatted_rows)
+        Question: {question}
+        Executed SQL: {sql_query}
+        Results:
+        {data_str}
 
-    prompt = f"""
-    You are the AI SQL Employee Assistant.
-    Answer the user question accurately based ONLY on the provided SQL query results.
-    
-    User Question: {question}
-    Executed SQL Query: {sql_query}
-    Query Results:
-    {data_str}
-    
-    Instructions:
-    - Provide a concise, clear markdown response (bullet points or tables where appropriate).
-    - State exact employee names, salaries, departments, or counts as returned in the query results.
-    """
+        Instructions:
+        - Provide a clear markdown response (bullet points or tables).
+        - Include exact names, salaries, departments, or counts from results."""
     return llm_client.invoke(prompt)
 
 def process_sql_chat(db, question: str) -> Dict[str, Any]:
@@ -36,8 +29,7 @@ def process_sql_chat(db, question: str) -> Dict[str, Any]:
         answer = generate_answer_from_sql(question, sql_query, results)
 
         try:
-            history = ChatHistory(question=question, answer=answer)
-            db.add(history)
+            db.add(ChatHistory(question=question, answer=answer))
             db.commit()
         except Exception:
             db.rollback()

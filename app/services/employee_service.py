@@ -5,7 +5,7 @@ from app.schemas.employee import EmployeeCreate, EmployeeUpdate
 from typing import Optional, List, Dict, Any
 
 def create_employee(db: Session, employee_data: EmployeeCreate) -> Employee:
-    data = employee_data.model_dump() if hasattr(employee_data, 'model_dump') else employee_data.dict()
+    data = employee_data.model_dump()
     employee = Employee(**data)
     db.add(employee)
     db.commit()
@@ -39,49 +39,40 @@ def search_employees_advanced(
     db_query = db.query(Employee)
 
     if query:
-        search_pattern = f"%{query}%"
+        pattern = f"%{query}%"
         db_query = db_query.filter(
             or_(
-                Employee.name.ilike(search_pattern),
-                Employee.email.ilike(search_pattern),
-                Employee.department.ilike(search_pattern),
-                Employee.designation.ilike(search_pattern)
+                Employee.name.ilike(pattern),
+                Employee.email.ilike(pattern),
+                Employee.department.ilike(pattern),
+                Employee.designation.ilike(pattern)
             )
         )
 
     if department:
         db_query = db_query.filter(Employee.department.ilike(f"%{department}%"))
-
     if designation:
         db_query = db_query.filter(Employee.designation.ilike(f"%{designation}%"))
-
     if min_salary is not None:
         db_query = db_query.filter(Employee.salary >= min_salary)
-
     if max_salary is not None:
         db_query = db_query.filter(Employee.salary <= max_salary)
-
     if min_experience is not None:
         db_query = db_query.filter(Employee.experience >= min_experience)
-
     if max_experience is not None:
         db_query = db_query.filter(Employee.experience <= max_experience)
 
     total = db_query.count()
     employees = db_query.offset(skip).limit(limit).all()
 
-    return {
-        "total": total,
-        "employees": employees
-    }
+    return {"total": total, "employees": employees}
 
 def update_employee(db: Session, employee_id: int, employee_update: EmployeeUpdate) -> Optional[Employee]:
     employee = get_employee_by_id(db, employee_id)
     if not employee:
         return None
 
-    update_data = employee_update.model_dump(exclude_unset=True) if hasattr(employee_update, 'model_dump') else employee_update.dict(exclude_unset=True)
-    for key, value in update_data.items():
+    for key, value in employee_update.model_dump(exclude_unset=True).items():
         setattr(employee, key, value)
 
     db.commit()
@@ -100,12 +91,7 @@ def get_employee_stats(db: Session) -> Dict[str, Any]:
     total_employees = db.query(func.count(Employee.id)).scalar() or 0
     avg_salary = db.query(func.avg(Employee.salary)).scalar() or 0.0
     avg_experience = db.query(func.avg(Employee.experience)).scalar() or 0.0
-
-    dept_counts = (
-        db.query(Employee.department, func.count(Employee.id))
-        .group_by(Employee.department)
-        .all()
-    )
+    dept_counts = db.query(Employee.department, func.count(Employee.id)).group_by(Employee.department).all()
 
     return {
         "total_employees": total_employees,

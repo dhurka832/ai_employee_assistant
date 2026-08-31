@@ -11,129 +11,7 @@
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <div id="authView" class="min-vh-100 d-flex align-items-center justify-content-center bg-body-secondary py-5">
-        <div class="container max-mw-1100">
-            <div class="row g-5 align-items-center">
-                <div class="col-12 col-lg-6">
-                    <div class="pe-lg-4">
-                        <div class="d-flex align-items-center gap-2 mb-4">
-                            <div class="brand-logo p-2 bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
-                                <i class="bi bi-robot fs-5"></i>
-                            </div>
-                            <span class="fw-bold fs-5 tracking-tight">Employee AI Assistant</span>
-                        </div>
-                        
-                        <h1 class="display-5 fw-extrabold mb-3 lh-sm">
-                            Employee Intelligence, <span class="text-primary">Simplified.</span>
-                        </h1>
-                        <p class="lead text-body-secondary mb-4 fs-6">
-                            Instantly query employee database records and filter staff metrics using our AI engine.
-                        </p>
-                        <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
-                            <li class="d-flex align-items-center gap-3">
-                                <i class="bi bi-check-circle-fill text-primary fs-5"></i>
-                                <div>
-                                    <strong class="d-block fw-semibold text-body">Instant Employee Filtering</strong>
-                                    <span class="small text-body-secondary">Search by department, salary range, and experience.</span>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center gap-3">
-                                <i class="bi bi-check-circle-fill text-primary fs-5"></i>
-                                <div>
-                                    <strong class="d-block fw-semibold text-body">Smart Text-to-SQL Engine</strong>
-                                    <span class="small text-body-secondary">Automated query classification and context synthesis.</span>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center gap-3">
-                                <i class="bi bi-check-circle-fill text-primary fs-5"></i>
-                                <div>
-                                    <strong class="d-block fw-semibold text-body">Real-Time Employee Analytics</strong>
-                                    <span class="small text-body-secondary">Live metrics, average salaries, and department distribution.</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-6">
-                    <div class="card border-0 shadow-lg rounded-4 auth-card overflow-hidden">
-                        <div class="card-body p-4 p-sm-5">
-                            
-                            <ul class="nav nav-pills nav-justified bg-body-tertiary p-1 rounded-3 mb-4" id="authTabs" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active fw-semibold rounded-3 py-2" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-pane" type="button" role="tab">
-                                        Log In
-                                    </button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link fw-semibold rounded-3 py-2" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-pane" type="button" role="tab">
-                                        Register
-                                    </button>
-                                </li>
-                            </ul>
-
-                            <div id="authAlert" class="alert alert-danger d-none rounded-3 py-2 small mb-3"></div>
-
-                            <div class="tab-content" id="authTabContent">
-                                
-                                <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
-                                    <form id="loginForm">
-                                        <div class="form-floating mb-3">
-                                            <input type="email" class="form-control rounded-3" id="loginEmail" placeholder="name@company.com" required>
-                                            <label for="loginEmail">Email Address</label>
-                                        </div>
-                                        <div class="form-floating mb-3 position-relative">
-                                            <input type="password" class="form-control rounded-3" id="loginPassword" placeholder="Password" required>
-                                            <label for="loginPassword">Password</label>
-                                            <button type="button" class="btn btn-sm text-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0" onclick="togglePasswordVisibility('loginPassword', this)">
-                                                <i class="bi bi-eye"></i>
-                                            </button>
-                                        </div>
-
-                                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold shadow-sm mb-3">
-                                            Sign In
-                                        </button>
-
-                                        <div class="text-center pt-2 border-top">
-                                            <button type="button" class="btn btn-link text-decoration-none small text-body-secondary p-0" onclick="fillDemoCredentials()">
-                                                <i class="bi bi-key-fill text-warning me-1"></i> Fill Demo Credentials (hr.admin@gmail.com - hr.admin@123)
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-
-                                <div class="tab-pane fade" id="register-pane" role="tabpanel">
-                                    <form id="registerForm">
-                                        <div class="form-floating mb-3">
-                                            <input type="text" class="form-control rounded-3" id="regFullName" placeholder="Full Name" required>
-                                            <label for="regFullName">Full Name</label>
-                                        </div>
-                                        <div class="form-floating mb-3">
-                                            <input type="email" class="form-control rounded-3" id="regEmail" placeholder="name@company.com" required>
-                                            <label for="regEmail">Work Email</label>
-                                        </div>
-                                        <div class="form-floating mb-3 position-relative">
-                                            <input type="password" class="form-control rounded-3" id="regPassword" placeholder="Password" required minlength="4">
-                                            <label for="regPassword">Password</label>
-                                            <button type="button" class="btn btn-sm text-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0" onclick="togglePasswordVisibility('regPassword', this)">
-                                                <i class="bi bi-eye"></i>
-                                            </button>
-                                        </div>
-
-                                        <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 fw-semibold shadow-sm">
-                                            Create Account
-                                        </button>
-                                    </form>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
+    <div id="authViewContainer"></div>
 
     <div id="mainAppView" class="d-flex flex-column min-vh-100 d-none">
         <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body-tertiary shadow-sm">
@@ -153,7 +31,7 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills ms-lg-4" id="mainNavTabs" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active" id="tab-dashboard-btn" data-bs-toggle="tab" data-bs-target="#tab-dashboard" type="button" role="tab">
-                                <i class="bi bi-speedometer2 me-1"></i> HR Dashboard
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
@@ -174,7 +52,6 @@
                         </button>
 
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3" id="userNameBadge">HR Admin</span>
                             <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="handleLogout()">
                                 <i class="bi bi-box-arrow-right me-1"></i> Log Out
                             </button>
@@ -187,285 +64,64 @@
         <main class="flex-grow-1 p-4 bg-body-secondary bg-opacity-25">
             <div class="container-fluid max-mw-1400">
                 <div class="tab-content" id="mainTabContent">
+                    <!-- Dashboard Screen View (loaded from /static/views/dashboard.html) -->
+                    <div id="dashboardViewContainer"></div>
 
-                    <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <div>
-                                <h3 class="fw-bold mb-1">HR Overview & Metrics</h3>
-                                <p class="text-body-secondary mb-0">Live stats and headcount breakdown.</p>
-                            </div>
-                            <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#employeeModal" onclick="openAddEmployeeModal()">
-                                <i class="bi bi-plus-circle me-1"></i> Add Employee
-                            </button>
-                        </div>
+                    <!-- Directory Screen View (loaded from /static/views/directory.html) -->
+                    <div id="directoryViewContainer"></div>
 
-                        <div class="row g-4 mb-4">
-                            <div class="col-12 col-sm-6 col-xl-3">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 stat-card border-start border-4 border-primary">
-                                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
-                                        <div>
-                                            <div class="text-body-secondary small fw-semibold text-uppercase">Total Employees</div>
-                                            <div class="h2 fw-bold mb-0 mt-1" id="statTotalEmployees">--</div>
-                                        </div>
-                                        <div class="stat-icon bg-primary-subtle text-primary rounded-4 p-3 fs-3">
-                                            <i class="bi bi-people"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6 col-xl-3">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 stat-card border-start border-4 border-success">
-                                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
-                                        <div>
-                                            <div class="text-body-secondary small fw-semibold text-uppercase">Avg Salary</div>
-                                            <div class="h2 fw-bold mb-0 mt-1" id="statAvgSalary">--</div>
-                                        </div>
-                                        <div class="stat-icon bg-success-subtle text-success rounded-4 p-3 fs-3">
-                                            <i class="bi bi-currency-dollar"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6 col-xl-3">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 stat-card border-start border-4 border-warning">
-                                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
-                                        <div>
-                                            <div class="text-body-secondary small fw-semibold text-uppercase">Avg Experience</div>
-                                            <div class="h2 fw-bold mb-0 mt-1" id="statAvgExp">--</div>
-                                        </div>
-                                        <div class="stat-icon bg-warning-subtle text-warning rounded-4 p-3 fs-3">
-                                            <i class="bi bi-briefcase"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6 col-xl-3">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 stat-card border-start border-4 border-info">
-                                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
-                                        <div>
-                                            <div class="text-body-secondary small fw-semibold text-uppercase">Departments</div>
-                                            <div class="h2 fw-bold mb-0 mt-1" id="statDeptCount">--</div>
-                                        </div>
-                                        <div class="stat-icon bg-info-subtle text-info rounded-4 p-3 fs-3">
-                                            <i class="bi bi-building"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row g-4">
-                            <div class="col-12">
-                                <div class="card border-0 shadow-sm rounded-4 h-100">
-                                    <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 fw-bold fs-5">
-                                        <i class="bi bi-pie-chart text-primary me-2"></i> Department Distribution
-                                    </div>
-                                    <div class="card-body p-4">
-                                        <div id="deptDistributionList" class="d-flex flex-column gap-3">
-                                            <div class="text-center text-muted py-4">Loading department data...</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="tab-directory" role="tabpanel">
-                        <div class="card border-0 shadow-sm rounded-4 mb-4">
-                            <div class="card-body p-4">
-                                <h5 class="fw-bold mb-3"><i class="bi bi-funnel text-primary me-2"></i> Structured HR Search Filters</h5>
-                                <form id="hrFilterForm" class="row g-3">
-                                    <div class="col-12 col-md-4">
-                                        <label class="form-label small fw-semibold">General Keyword / Name</label>
-                                        <input type="text" class="form-control rounded-3" id="filterQuery" placeholder="Search name, email, department...">
-                                    </div>
-                                    <div class="col-6 col-md-4">
-                                        <label class="form-label small fw-semibold">Department</label>
-                                        <input type="text" class="form-control rounded-3" id="filterDept" placeholder="e.g. Engineering">
-                                    </div>
-                                    <div class="col-6 col-md-4">
-                                        <label class="form-label small fw-semibold">Designation</label>
-                                        <input type="text" class="form-control rounded-3" id="filterDesignation" placeholder="e.g. Lead Architect">
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label small fw-semibold">Min Salary ($)</label>
-                                        <input type="number" class="form-control rounded-3" id="filterMinSalary" placeholder="0">
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label small fw-semibold">Max Salary ($)</label>
-                                        <input type="number" class="form-control rounded-3" id="filterMaxSalary" placeholder="500000">
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label small fw-semibold">Min Experience (Yrs)</label>
-                                        <input type="number" class="form-control rounded-3" id="filterMinExp" placeholder="0">
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label small fw-semibold">Max Experience (Yrs)</label>
-                                        <input type="number" class="form-control rounded-3" id="filterMaxExp" placeholder="40">
-                                    </div>
-                                    <div class="col-12 d-flex justify-content-end gap-2 mt-4">
-                                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="resetHRFilters()">
-                                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                                        </button>
-                                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
-                                            <i class="bi bi-search me-1"></i> Filter Employees
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                        <div class="card border-0 shadow-sm rounded-4">
-                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
-                                <h5 class="fw-bold mb-0">Employee Records (<span id="empCountLabel">0</span>)</h5>
-                                <button class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#employeeModal" onclick="openAddEmployeeModal()">
-                                    <i class="bi bi-plus-lg me-1"></i> Add Record
-                                </button>
-                            </div>
-                            <div class="card-body p-0 mt-3">
-                                <div class="table-responsive">
-                                    <table class="table table-hover align-middle mb-0 custom-table">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th class="ps-4">ID</th>
-                                                <th>Name</th>
-                                                <th>Email</th>
-                                                <th>Department</th>
-                                                <th>Designation</th>
-                                                <th>Salary</th>
-                                                <th>Experience</th>
-                                                <th class="pe-4 text-end">Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="employeeTableBody">
-                                            <tr>
-                                                <td colspan="8" class="text-center text-muted py-5">Loading employee records...</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="tab-chat" role="tabpanel">
-                        <div class="row g-4">
-                            <div class="col-12 col-lg-3">
-                                <div class="card border-0 shadow-sm rounded-4 h-100">
-                                    <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 fw-bold">
-                                        <i class="bi bi-lightbulb text-warning me-2"></i> Suggested HR Queries
-                                    </div>
-                                    <div class="card-body p-3 d-flex flex-column gap-2">
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('List all employees in the Engineering department')">
-                                            <i class="bi bi-database me-1 text-primary"></i> "List all employees in Engineering"
-                                        </button>
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Who has salary greater than 70000?')">
-                                            <i class="bi bi-database me-1 text-primary"></i> "Who has salary > $70,000?"
-                                        </button>
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Show employees with experience greater than 5 years')">
-                                            <i class="bi bi-database me-1 text-primary"></i> "Experience > 5 years"
-                                        </button>
-                                        <button class="btn btn-outline-secondary text-start rounded-3 p-2 small text-wrap border-0 bg-body-tertiary" onclick="sendSampleQuery('Show total headcount by department')">
-                                            <i class="bi bi-database me-1 text-primary"></i> "Headcount by department"
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-12 col-lg-9">
-                                <div class="card border-0 shadow-sm rounded-4 d-flex flex-column chat-card">
-                                    <div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <div class="p-2 bg-primary text-white rounded-3">
-                                                <i class="bi bi-chat-dots-fill"></i>
-                                            </div>
-                                            <div>
-                                                <h6 class="fw-bold mb-0">AI Assistant Workspace</h6>
-                                                <small class="text-body-secondary">Text-to-SQL Database Engine</small>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="clearChatHistory()">
-                                            <i class="bi bi-trash me-1"></i> Clear Chat
-                                        </button>
-                                    </div>
-
-                                    <div class="card-body p-4 flex-grow-1 overflow-auto chat-messages" id="chatMessages">
-                                        <div class="d-flex gap-3 mb-4">
-                                            <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
-                                                <i class="bi bi-robot"></i>
-                                            </div>
-                                            <div class="message-content bg-body-tertiary p-3 rounded-4 border max-mw-80">
-                                                <p class="mb-0">Hello! I am your SQL AI Employee Assistant. Ask me any question about employee records in natural language!</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="card-footer bg-transparent border-top p-3">
-                                        <form id="chatForm" class="d-flex gap-2 align-items-center">
-                                            <input type="text" class="form-control form-control-lg rounded-pill px-4" id="chatInput" placeholder="Ask about employee records (e.g., salaries, departments, experience)..." autocomplete="off">
-                                            <button type="submit" class="btn btn-primary btn-lg rounded-circle p-3 d-flex align-items-center justify-content-center shadow-sm" style="width:50px; height:50px;" id="sendBtn">
-                                                <i class="bi bi-send-fill"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                    <!-- Chat Assistant Screen View (loaded from /static/views/chat.html) -->
+                    <div id="chatViewContainer"></div>
                 </div>
             </div>
         </main>
     </div>
 
-    <div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-bottom">
-                    <h5 class="modal-title fw-bold" id="employeeModalTitle">Add New Employee</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <form id="employeeForm">
-                        <input type="hidden" id="empFormId">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Full Name</label>
-                            <input type="text" class="form-control rounded-3" id="empFormName" required placeholder="e.g. John Doe">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Email Address</label>
-                            <input type="email" class="form-control rounded-3" id="empFormEmail" required placeholder="e.g. john@company.com">
-                        </div>
-                        <div class="row g-3 mb-3">
-                            <div class="col-6">
-                                <label class="form-label fw-semibold">Department</label>
-                                <input type="text" class="form-control rounded-3" id="empFormDept" required placeholder="e.g. Engineering">
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-semibold">Designation</label>
-                                <input type="text" class="form-control rounded-3" id="empFormDesig" required placeholder="e.g. Senior Software Engineer">
-                            </div>
-                        </div>
-                        <div class="row g-3 mb-3">
-                            <div class="col-6">
-                                <label class="form-label fw-semibold">Salary ($)</label>
-                                <input type="number" step="0.01" class="form-control rounded-3" id="empFormSalary" required placeholder="75000">
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label fw-semibold">Experience (Years)</label>
-                                <input type="number" class="form-control rounded-3" id="empFormExp" required placeholder="5">
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-end gap-2 mt-4">
-                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="saveEmpBtn">Save Employee</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Modal Container (loaded from /static/views/modal.html) -->
+    <div id="modalContainer"></div>
+
+    <!-- Simple JS View Template Loader -->
+    <script>
+        function loadView(containerId, url, callback) {
+            fetch(url)
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById(containerId).innerHTML = html;
+                    if (callback) callback();
+                })
+                .catch(err => console.error('Error loading view:', url, err));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            let loadedCount = 0;
+            const views = [
+                { id: 'authViewContainer', url: '/static/views/auth.html' },
+                { id: 'dashboardViewContainer', url: '/static/views/dashboard.html' },
+                { id: 'directoryViewContainer', url: '/static/views/directory.html' },
+                { id: 'chatViewContainer', url: '/static/views/chat.html' },
+                { id: 'modalContainer', url: '/static/views/modal.html' }
+            ];
+
+            views.forEach(function(v) {
+                loadView(v.id, v.url, function() {
+                    loadedCount++;
+                    if (loadedCount === views.length) {
+                        if (typeof setupAuthListeners === 'function') setupAuthListeners();
+                        if (typeof setupDirectoryListeners === 'function') setupDirectoryListeners();
+                        if (typeof setupChatListeners === 'function') setupChatListeners();
+                        if (typeof checkAuthSession === 'function') checkAuthSession();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- UI Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/app.js"></script>
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/directory.js"></script>
+    <script src="/static/js/chat.js"></script>
 </body>
 </html>

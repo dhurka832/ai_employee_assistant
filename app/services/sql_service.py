@@ -1,41 +1,22 @@
 import re
 from app.core.llm_client import llm_client
 
+FALLBACK_SQL = "SELECT id, name, email, department, designation, salary, experience FROM employees LIMIT 20;"
+
 def generate_sql(question: str) -> str:
-    prompt = f"""
-    You are an expert SQL engineer.
-    
-    Database Table: employees
-    Columns:
-    - id (INTEGER)
-    - name (VARCHAR)
-    - email (VARCHAR)
-    - department (VARCHAR)
-    - designation (VARCHAR)
-    - salary (FLOAT/REAL)
-    - experience (INTEGER)
-    
+    prompt = f"""You are an expert SQL engineer.
+    Table: employees (id, name, email, department, designation, salary, experience)
+
+    Task: Translate the question to a valid SQLite SELECT query.
     Rules:
-    1. Generate a valid SQL SELECT query to answer the user question.
-    2. ALWAYS include 'name' in SELECT fields unless counting.
-    3. Use LIKE or ILIKE for partial text matching.
-    4. ONLY return a SELECT query. Do NOT generate INSERT, UPDATE, DELETE, or DROP queries.
-    5. Output ONLY raw executable SQL. Do NOT include markdown blocks or extra explanations.
-    
-    User Question: {question}
-    
-    SQL Query:
-    """
+    - Return ONLY raw executable SQL. No markdown or explanation.
+    - Must be a SELECT query.
 
+    Question: {question}
+    SQL:"""
     try:
-        raw_output = llm_client.invoke(prompt)
-        sql_query = raw_output.strip()
-
-        sql_query = re.sub(r"```(?:sql)?", "", sql_query, flags=re.IGNORECASE).replace("```", "").strip()
-
-        if not sql_query.upper().startswith("SELECT"):
-            return "SELECT id, name, email, department, designation, salary, experience FROM employees LIMIT 20;"
-
-        return sql_query
+        raw = llm_client.invoke(prompt).strip()
+        sql = re.sub(r"```(?:sql)?", "", raw, flags=re.IGNORECASE).replace("```", "").strip()
+        return sql if sql.upper().startswith("SELECT") else FALLBACK_SQL
     except Exception:
-        return "SELECT id, name, email, department, designation, salary, experience FROM employees LIMIT 20;"
+        return FALLBACK_SQL

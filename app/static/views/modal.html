@@ -1,0 +1,47 @@
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" id="employeeModalTitle">Add New Employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="employeeForm">
+                    <input type="hidden" id="empFormId">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        <input type="text" class="form-control rounded-3" id="empFormName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control rounded-3" id="empFormEmail" required placeholder="e.g. john@company.com">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Department</label>
+                            <input type="text" class="form-control rounded-3" id="empFormDept" required placeholder="e.g. Engineering">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Designation</label>
+                            <input type="text" class="form-control rounded-3" id="empFormDesig" required placeholder="e.g. Senior Software Engineer">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Salary ($)</label>
+                            <input type="number" step="0.01" class="form-control rounded-3" id="empFormSalary" required placeholder="75000">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Experience (Years)</label>
+                            <input type="number" class="form-control rounded-3" id="empFormExp" required placeholder="5">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="saveEmpBtn">Save Employee</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

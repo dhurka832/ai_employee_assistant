@@ -22,7 +22,7 @@ def login(credentials: LoginRequest):
     email = credentials.email.strip().lower()
     password = credentials.password
 
-    if email == "hr.admin@gmail.com" and password == "hr.admin@123":
+    if (email in ["hr.admin@company.com", "hr.admin@gmail.com"]) and (password in ["hr.admin@123", "admin@123"]):
         return {
             "success": True,
             "token": "simple_session_admin_token",
