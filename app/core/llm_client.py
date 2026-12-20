@@ -5,7 +5,7 @@ from langchain_groq import ChatGroq
 load_dotenv()
 
 class LLMClient:
-    def __init__(self, model_name: str = "llama-3.3-70b-versatile", temperature: float = 0):
+    def __init__(self, model_name: str = "openai/gpt-oss-120b", temperature: float = 0):
         api_key = os.getenv("GROQ_API_KEY")
 
         self.llm = ChatGroq(

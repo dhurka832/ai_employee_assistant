@@ -1,26 +1,26 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from pydantic import BaseModel
-from typing import Optional
+from app.core.auth import get_current_user
 from app.core.database import get_db
-from app.services.chat_service import process_sql_chat
+from app.schemas.chat import ChatRequest, ChatResponse
+from app.services.agent_service import run_employee_agent
 
-router = APIRouter(
-    prefix="/chat",
-    tags=["SQL Employee Assistant"]
-)
+router = APIRouter(prefix="/chat", tags=["AI Employee Agent"])
 
-class ChatRequest(BaseModel):
-    question: str
 
-@router.post("/")
+@router.post("/", response_model=ChatResponse)
 def chat(
-    request: Optional[ChatRequest] = None,
-    question: Optional[str] = None,
-    db: Session = Depends(get_db)
+    request: ChatRequest,
+    db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
-    query_str = question or (request.question if request else "")
-    if not query_str:
-        return {"error": "Question parameter is required."}
-        
-    return process_sql_chat(db, query_str)
+    question = request.question.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Question is required.")
+
+    return run_employee_agent(
+        db=db,
+        question=question,
+        user=current_user,
+        session_id=request.session_id or "default",
+    )

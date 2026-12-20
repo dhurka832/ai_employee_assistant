@@ -77,8 +77,8 @@ function appendTypingIndicator() {
     msgDiv.id = id;
     msgDiv.className = 'd-flex gap-3 mb-4';
     msgDiv.innerHTML = `
-        <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
-            <i class="bi bi-robot"></i>
+        <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px; height:38px;">
+            <i class="bi bi-search"></i>
         </div>
         <div class="bot-bubble p-3 max-mw-80">
             <div class="typing-indicator d-flex gap-1 py-1">
@@ -109,7 +109,7 @@ function appendAssistantMessage(answerText, generatedSql = '') {
         sqlHtml = `
             <div class="mt-2">
                 <details>
-                    <summary class="small text-body-secondary text-decoration-none" style="cursor:pointer;"><i class="bi bi-code-square me-1"></i> View Executed SQL</summary>
+                    <summary class="small text-body-secondary text-decoration-none" style="cursor:pointer;"><i class="bi bi-code-square me-1"></i> View Executed Query</summary>
                     <pre class="bg-dark text-light p-2 rounded-3 small mt-1 mb-0"><code>${escapeHtml(generatedSql)}</code></pre>
                 </details>
             </div>
@@ -117,13 +117,10 @@ function appendAssistantMessage(answerText, generatedSql = '') {
     }
 
     msgDiv.innerHTML = `
-        <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:40px; height:40px;">
-            <i class="bi bi-robot"></i>
+        <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px; height:38px;">
+            <i class="bi bi-search"></i>
         </div>
         <div class="bot-bubble p-3 max-mw-80">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-primary rounded-pill">SQL ENGINE</span>
-            </div>
             <div class="markdown-body mb-0">
                 ${formattedHtml}
             </div>
@@ -140,10 +137,10 @@ function clearChatHistory() {
     if (!chatMessages) return;
     chatMessages.innerHTML = `
         <div class="d-flex gap-3 mb-4">
-            <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
-                <i class="bi bi-robot"></i>
+            <div class="avatar bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px; height:38px;">
+                <i class="bi bi-search"></i>
             </div>
-            <div class="message-content bg-body-tertiary p-3 rounded-4 border max-mw-80">
+            <div class="message-content bg-body-tertiary p-3 rounded-3 border max-mw-80">
                 <p class="mb-0">Chat history cleared. How can I assist you today?</p>
             </div>
         </div>

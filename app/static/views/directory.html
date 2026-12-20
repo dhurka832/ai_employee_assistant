@@ -1,77 +1,73 @@
-<div class="tab-pane fade" id="tab-directory" role="tabpanel">
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-4">
-            <h5 class="fw-bold mb-3">Structured Search Filters</h5> 
-            <form id="hrFilterForm" class="row g-3">
-                <div class="col-12 col-md-4">
-                    <label class="form-label small fw-semibold">General Keyword / Name</label>
-                    <input type="text" class="form-control rounded-3" id="filterQuery" placeholder="Search name, email, department...">
+    <div class="card border-0 shadow-sm rounded-3 mb-3 flex-shrink-0">
+        <div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="fw-bold mb-0"><i class="bi bi-funnel me-1 text-primary"></i> Search & Filters</h4>
+                <button type="button" class="btn btn-sm btn-link text-secondary text-decoration-none p-0 extra-small" onclick="resetHRFilters()">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
+                </button>
+            </div>
+            <form id="hrFilterForm" class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label extra-small fw-semibold mb-1">Keyword</label>
+                    <input type="text" class="form-control form-control-sm rounded-2" id="filterQuery" placeholder="Name or email...">
                 </div>
-                <div class="col-6 col-md-4">
-                    <label class="form-label small fw-semibold">Department</label>
-                    <input type="text" class="form-control rounded-3" id="filterDept" placeholder="e.g. Engineering">
+                <div class="col-6 col-md-2">
+                    <label class="form-label extra-small fw-semibold mb-1">Department</label>
+                    <input type="text" class="form-control form-control-sm rounded-2" id="filterDept" placeholder="e.g. Engineering">
                 </div>
-                <div class="col-6 col-md-4">
-                    <label class="form-label small fw-semibold">Designation</label>
-                    <input type="text" class="form-control rounded-3" id="filterDesignation" placeholder="e.g. Lead Architect">
+                <div class="col-6 col-md-2">
+                    <label class="form-label extra-small fw-semibold mb-1">Designation</label>
+                    <input type="text" class="form-control form-control-sm rounded-2" id="filterDesignation" placeholder="e.g. Architect">
                 </div>
-                <div class="col-6 col-md-3">
-                    <label class="form-label small fw-semibold">Min Salary ($)</label>
-                    <input type="number" class="form-control rounded-3" id="filterMinSalary" placeholder="0">
+                <div class="col-6 col-md-2">
+                    <label class="form-label extra-small fw-semibold mb-1">Min / Max Salary ($)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="number" class="form-control" id="filterMinSalary" placeholder="Min">
+                        <input type="number" class="form-control" id="filterMaxSalary" placeholder="Max">
+                    </div>
                 </div>
-                <div class="col-6 col-md-3">
-                    <label class="form-label small fw-semibold">Max Salary ($)</label>
-                    <input type="number" class="form-control rounded-3" id="filterMaxSalary" placeholder="500000">
+                <div class="col-6 col-md-2">
+                    <label class="form-label extra-small fw-semibold mb-1">Min / Max Exp (Yrs)</label>
+                    <div class="input-group input-group-sm">
+                        <input type="number" class="form-control" id="filterMinExp" placeholder="Min">
+                        <input type="number" class="form-control" id="filterMaxExp" placeholder="Max">
+                    </div>
                 </div>
-                <div class="col-6 col-md-3">
-                    <label class="form-label small fw-semibold">Min Experience (Yrs)</label>
-                    <input type="number" class="form-control rounded-3" id="filterMinExp" placeholder="0">
-                </div>
-                <div class="col-6 col-md-3">
-                    <label class="form-label small fw-semibold">Max Experience (Yrs)</label>
-                    <input type="number" class="form-control rounded-3" id="filterMaxExp" placeholder="40">
-                </div>
-                <div class="col-12 d-flex justify-content-end gap-2 mt-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="resetHRFilters()">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
-                    </button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-search me-1"></i> Filter Employees
+                <div class="col-12 col-md-1 d-grid">
+                    <button type="submit" class="btn btn-sm btn-primary rounded-2 shadow-sm">
+                        <i class="bi bi-search me-1"></i> Filter
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold mb-0">Employee Records (<span id="empCountLabel">0</span>)</h5>
+    <div class="card border-0 shadow-sm rounded-3 flex-grow-1 overflow-hidden d-flex flex-column mb-1">
+        <div class="card-header bg-transparent border-0 pt-3 px-4 pb-0 d-flex justify-content-between align-items-center flex-shrink-0">
+            <h6 class="fw-bold mb-0">Employee Directory (<span id="empCountLabel">0</span>)</h6>
             <button class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#employeeModal" onclick="openAddEmployeeModal()">
                 <i class="bi bi-plus-lg me-1"></i> Add Record
             </button>
         </div>
-        <div class="card-body p-0 mt-3">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0 custom-table">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-4">ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Department</th>
-                            <th>Designation</th>
-                            <th>Salary</th>
-                            <th>Experience</th>
-                            <th class="pe-4 text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employeeTableBody">
-                        <tr>
-                            <td colspan="8" class="text-center text-muted py-5">Loading employee records...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="card-body p-0 mt-2 flex-grow-1 overflow-auto">
+            <table class="table table-hover align-middle mb-0 custom-table">
+                <thead class="sticky-top">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Salary</th>
+                        <th>Experience</th>
+                        <th class="pe-4 text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-5">Loading employee records...</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
-</div>

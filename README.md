@@ -1,147 +1,96 @@
-# HR AI Assistant - Employee Intelligence & Policy RAG Platform
+# AI Powered Employee Database Assistant
 
-A modern, full-stack HR Management Platform powered by **FastAPI**, **Groq Llama-3.3**, **ChromaDB**, and **Bootstrap 5**. The application integrates JWT-authenticated employee database management with an intelligent Hybrid AI Engine capable of natural language Text-to-SQL queries and vector document Retrieval-Augmented Generation (RAG).
+A full-stack workforce management and AI automation platform built with **React.js (Vite)**, **FastAPI**, **PostgreSQL**, **JWT Authentication**, and a **role-aware LangChain Agent**.
 
 ---
 
 ## Key Features
 
-- **JWT Authentication & RBAC**:
-  - Secure user login and registration with password hashing (`bcrypt`).
-  - Session verification (`/auth/me`) and role-based access control.
-  - Pre-seeded Demo HR Admin account for instant testing.
+- **JWT Authentication & Two-Role Access Control (RBAC):**
+  - Standard HS256 **JWT Bearer token** authentication (`POST /auth/login`, `POST /auth/register`, `GET /auth/me`) with PBKDF2 password hashing.
+  - **Admin (`admin`):** Full employee management (add, edit, delete, search, and filter) in both the Directory UI and through the AI Assistant.
+  - **Normal User (`user`):** Read-only access to the Dashboard, Employee Directory filters, and AI Assistant queries—restricted from adding, editing, or deleting employee records at both the REST API and AI Agent layers.
 
-- **Comprehensive HR Overview & Analytics**:
-  - Live metric cards: Total Employees, Average Salary, Average Experience, and Department Count.
-  - Full-width **Department Distribution** visualizer displaying headcount breakdown by department.
+- **Role-Aware LangChain Agent Automation:**
+  - Powered by `langchain.agents.create_agent`, `ChatGroq` (`llama-3.3-70b-versatile`), and conversation memory (`InMemorySaver`).
+  - **Normal User Tools:** `search_employees`, `get_employee_stats` (read-only).
+  - **Admin Tools:** `search_employees`, `get_employee_stats`, `add_employee`, `update_employee`, `delete_employee`.
+  - Automatically syncs the React Dashboard and Employee Directory whenever the AI Assistant modifies database records (`data_modified: true`).
 
-- **Protected HR Directory & Multi-Filter Search**:
-  - Structured search filtering by Keyword/Name, Department, Designation, Salary Range, and Experience.
-  - Complete Employee CRUD operations: Add, Edit, and Delete employee records directly from the UI modal.
-
-- **Hybrid AI Query Engine**:
-  - **Text-to-SQL Synthesis**: Automatically translates natural language questions (e.g., *"Who earns more than $80,000?"*) into executable SQL queries.
-  - **Vector Policy RAG**: Queries company policy documentation using **ChromaDB** vector similarity search to answer leave, refund, and benefit queries with exact page citations.
-  - **Hybrid Resolution**: Combines structured database record retrieval and unstructured document RAG in a unified AI conversation interface.
+- **Workforce Dashboard & Multi-Filter Directory:**
+  - Live KPI cards (Total Employees, Average Salary, Average Experience, Department Count) and department headcount distribution.
+  - Multi-filter directory search by keyword, department, designation, salary range, and minimum experience.
 
 ---
 
-## Screenshots 
-
-**1. Authentication** 
-
-<img width="1920" height="1020" alt="register" src="https://github.com/user-attachments/assets/c8186d0a-1893-454a-bf83-340d86dbf3ec" />
-
-
-<img width="1920" height="1020" alt="login" src="https://github.com/user-attachments/assets/88b1b228-0374-4f51-a850-7c996669ce80" />
-
-**2. HR Dashboard Overview** | **Department Distribution**
-
-<img width="1920" height="1020" alt="HR-dashboard" src="https://github.com/user-attachments/assets/6eaef87a-5870-4114-955d-cd8c5c855154" />
-
-**3. Protected Employee Directory** 
-
-<img width="1920" height="1020" alt="employee-directory" src="https://github.com/user-attachments/assets/678de04d-889f-42b0-952f-44b3f4387b41" />
-
-**4. AI Assistant & Hybrid RAG Chat** 
-
-<img width="1920" height="1020" alt="rag-assitant" src="https://github.com/user-attachments/assets/2cb945c4-c02c-4264-b78f-f3db47e92320" />
-
----
-
-## Technology Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
-| **Backend Framework** | [FastAPI]
-| **AI / LLM Service** | [Groq API] (`llama-3.3-70b-versatile`) 
-| **Vector Store** | [ChromaDB]
-| **Database & ORM** | [SQLAlchemy] (SQLite / PostgreSQL) 
-| **Authentication** | [PyJWT] & [Passlib]
-| **Frontend UI** | HTML5, JavaScript (ES6), [Bootstrap 5], [Bootstrap Icons], [Marked.js]
-| **ASGI Server** | [Uvicorn]
+| **Frontend** | React.js (Vite), Bootstrap 5, Bootstrap Icons, Marked |
+| **Backend** | FastAPI, Python 3.10+, Pydantic, Uvicorn |
+| **Authentication** | PyJWT (HS256), PBKDF2-HMAC-SHA256 |
+| **AI Agent** | LangChain (`create_agent`), LangGraph (`InMemorySaver`), Groq (`ChatGroq`) |
+| **Database** | PostgreSQL, SQLAlchemy ORM, `psycopg2-binary` |
 
 ---
 
-## Project Architecture
+## Project Structure
 
-```
+```text
 ai_employee_assistant/
+├── .env                          # PostgreSQL, Groq API key, and JWT secret
+├── requirements.txt              # Python backend dependencies
+├── app.py                        # Uvicorn launcher
 ├── app/
-│   ├── api/                  
-│   │   ├── auth.py
-│   │   ├── chat.py
-│   │   ├── employee.py
-│   │   └── rag_chat.py
-│   ├── core/                 
-│   │   ├── database.py
-│   │   ├── config.py
-│   │   └── security.py
-│   ├── models/               
-│   │   ├── user.py
-│   │   ├── employee.py
-│   │   └── chat_history.py
-│   ├── schemas/              
-│   ├── services/             
-│   │   ├── auth_service.py
-│   │   ├── employee_service.py
-│   │   ├── hybrid_service.py
-│   │   ├── rag_service.py
-│   │   └── sql_service.py
-│   ├── static/               
-│   │   ├── index.html        
-│   │   ├── app.js            
-│   │   └── styles.css        
-│   └── main.py               
-├── docs/
-│   └── screenshots/          
-├── documents/                
-├── vector_store/             
-├── .env                      
-├── app.py                    
-├── pyproject.toml           
-├── requirements.txt          
-└── README.md                 
+│   ├── main.py                   # FastAPI entry point, CORS, DB init & seed data
+│   ├── api/
+│   │   ├── auth.py               # /auth/login, /auth/register, /auth/me
+│   │   ├── employee.py           # /employees/* endpoints with admin write protection
+│   │   └── chat.py               # /chat/ endpoint wired to LangChain Agent
+│   ├── core/
+│   │   ├── auth.py               # JWT creation/verification & role dependencies
+│   │   ├── config.py             # Environment variables loader
+│   │   ├── database.py           # PostgreSQL SQLAlchemy engine & SessionLocal
+│   │   └── llm_client.py         # ChatGroq LLM client
+│   ├── models/
+│   │   ├── user.py               # Users table (roles: admin / user)
+│   │   ├── employee.py           # Employees table
+│   │   └── chat_history.py       # Audit log of questions, answers, roles & tools used
+│   ├── schemas/
+│   │   ├── user.py               # Auth request/response schemas
+│   │   ├── employee.py           # Employee CRUD/filter schemas
+│   │   └── chat.py               # Chat request/response schemas
+│   └── services/
+│       ├── employee_service.py   # SQLAlchemy CRUD, filtering & stats
+│       └── agent_service.py      # Role-aware LangChain Agent & @tool functions
+└── frontend/
+    ├── package.json
+    ├── vite.config.js            # Proxies /auth, /employees, /chat to FastAPI (:8000)
+    ├── index.html
+    └── src/
+        ├── App.jsx               # Main shell, JWT session check & navigation
+        ├── api.js                # Fetch wrapper with Bearer JWT header
+        ├── styles.css            # Modern SaaS UI styling
+        └── components/
+            ├── Login.jsx         # Sign-in / Register with Admin & Normal User demo buttons
+            ├── Dashboard.jsx     # KPI cards & department breakdown
+            ├── EmployeeList.jsx  # Filterable directory + Admin add/edit/delete modal
+            └── AiAssistant.jsx   # Conversational AI Assistant with auto-refresh
 ```
+
 ---
 
 ## Getting Started
 
 ### 1. Prerequisites
-
 - Python 3.10+
-- Groq API Key ([Get one here](https://console.groq.com/))
+- Node.js 18+ & npm
+- PostgreSQL running locally with a database created (e.g., `employee_assistant`)
+- Groq API Key ([console.groq.com](https://console.groq.com/))
 
-### 2. Environment Setup
-
-Clone the repository and navigate into the project directory:
-
-```bash
-git clone https://github.com/dhurka832/ai_employee_assistant.git
-cd ai_employee_assistant
-```
-
-Create and activate a virtual environment:
-
-```bash
-# Windows
-python -m venv .venv
-.venv\Scripts\activate
-
-# Linux / macOS
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Environment Variables Configuration
-
-Create or update the `.env` file in the root directory:
+### 2. Environment Configuration
+Create or update `.env` in the project root:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
@@ -149,54 +98,80 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=employee_assistant
 DB_USER=postgres
-DB_PASSWORD=your_password
+DB_PASSWORD=your_postgres_password
+AUTH_SECRET=your_jwt_secret_key
 ```
 
-### 4. Running the Application
+### 3. Install Dependencies
 
-Launch the application using `app.py`:
-
-```bash
-python app.py
+**Backend:**
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Alternatively, run with Uvicorn directly:
-
-```bash
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+**Frontend:**
+```powershell
+cd frontend
+npm install
 ```
 
-Open your browser and navigate to:
-**`http://localhost:8000`**
+### 4. Run the Application (Two Terminals)
+
+**Terminal 1 — FastAPI Backend (`http://localhost:8000`):**
+```powershell
+.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+```
+
+**Terminal 2 — React Frontend (`http://localhost:5173`):**
+```powershell
+cd frontend
+npm run dev
+```
+
+Open **`http://localhost:5173`** in your browser.
 
 ---
 
-## Demo Credentials
+## Demo Accounts (Seeded on Startup)
 
-For quick testing without creating a new account, click **"Fill Demo Credentials"** on the login page or use:
-
-- **Email**: `hr.admin@company.com`
-- **Password**: `admin@123`
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Admin (`admin`)** | `admin@company.com` | `admin123` | View, search, filter, add, edit, and delete employees (UI + AI Assistant) |
+| **Normal User (`user`)** | `user@company.com` | `user123` | View, search, and filter employees only (read-only UI + AI Assistant) |
 
 ---
 
 ## API Reference
 
-### Authentication Endpoints
-- `POST /auth/register` - Create a new user account.
-- `POST /auth/login` - Authenticate and retrieve JWT Bearer token.
-- `GET /auth/me` - Fetch currently authenticated user profile.
+### Authentication
+- `POST /auth/login` — Authenticate and receive an HS256 JWT token
+- `POST /auth/register` — Register a new account and receive a JWT token
+- `GET /auth/me` — Get the currently authenticated user's profile and role
 
-### Employee Management Endpoints
-- `GET /employees/stats` - Retrieve aggregate HR metrics and department counts.
-- `GET /employees/search` - Search employee records with query filters (`query`, `department`, `designation`, `min_salary`, `max_salary`, `min_experience`, `max_experience`).
-- `POST /employees/` - Create a new employee record.
-- `PUT /employees/{id}` - Update an existing employee record.
-- `DELETE /employees/{id}` - Delete an employee record.
+### Employee Management *(Requires Bearer JWT)*
+- `GET /employees/stats` — Workforce KPIs and department distribution (`admin`, `user`)
+- `GET /employees/search` — Filter employees by `query`, `department`, `designation`, `min_salary`, `max_salary`, `min_experience`, `max_experience` (`admin`, `user`)
+- `GET /employees/` — List employees (`admin`, `user`)
+- `POST /employees/` — Create an employee (`admin` only)
+- `PUT /employees/{id}` — Update an employee (`admin` only)
+- `DELETE /employees/{id}` — Delete an employee (`admin` only)
 
-### AI Assistant Endpoints
-- `POST /chat/` - Process natural language questions using the Hybrid AI Engine (Text-to-SQL + Vector RAG).
+### AI Assistant *(Requires Bearer JWT)*
+- `POST /chat/` — Send `{ "question": "...", "session_id": "..." }` to the role-aware LangChain Agent. Returns `{ "answer", "tools_used", "data_modified", "role" }`.
 
 ---
 
+## Deploy to Render
 
+This repository includes a [`render.yaml`](./render.yaml) Blueprint that provisions:
+1. A free **Render PostgreSQL** database (`employee-assistant-db`)
+2. A single **Python Web Service** (`ai-employee-assistant`) that builds the React frontend (`frontend/dist`) and serves both the UI and FastAPI APIs together
+
+### Steps
+1. Commit and push your latest changes to GitHub (`origin`).
+2. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint**.
+3. Connect your GitHub repository (`ai_employee_assistant`)—Render detects `render.yaml` automatically.
+4. When prompted for `GROQ_API_KEY`, paste your valid Groq API key and click **Apply**.
+5. Once deployed, open your Render service URL (e.g. `https://ai-employee-assistant.onrender.com`) and sign in with the seeded Admin or Normal User demo accounts.
