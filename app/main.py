@@ -101,11 +101,6 @@ if os.path.exists(frontend_dist):
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
 
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
-
-
 @app.get("/")
 def root():
     index_file = os.path.join(frontend_dist, "index.html")
