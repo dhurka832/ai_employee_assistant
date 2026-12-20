@@ -13,5 +13,4 @@ wheels/
 .venv/
 venv/
 node_modules/
-frontend/dist/
 
