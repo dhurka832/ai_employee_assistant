@@ -23,6 +23,25 @@ A full-stack workforce management and AI automation platform built with **React.
 
 ---
 
+## Screenshots 
+
+### AI Assistant
+<img width="1920" height="1020" alt="ai_assistant" src="https://github.com/user-attachments/assets/f4eb46c4-d127-46fe-af16-129cec784c23" />
+
+### Employee Dashboard 
+<img width="1920" height="1020" alt="dashboard" src="https://github.com/user-attachments/assets/0983fac8-42f2-4b46-a224-d85b95ede650" />
+
+### Employee Directory
+<img width="1920" height="1020" alt="employee_directory" src="https://github.com/user-attachments/assets/ecb00e9a-8f88-48dc-b768-cb534a6ef186" />
+
+### Login Page
+<img width="1920" height="1020" alt="login" src="https://github.com/user-attachments/assets/4b008b0d-341f-47a3-b38f-6b0ff38fbfd2" />
+
+### Register Page
+<img width="1920" height="1020" alt="register" src="https://github.com/user-attachments/assets/b3d779a8-dbb5-40d4-b2e8-f9cd1e010387" />
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -160,18 +179,3 @@ Open **`http://localhost:5173`** in your browser.
 
 ### AI Assistant *(Requires Bearer JWT)*
 - `POST /chat/` — Send `{ "question": "...", "session_id": "..." }` to the role-aware LangChain Agent. Returns `{ "answer", "tools_used", "data_modified", "role" }`.
-
----
-
-## Deploy to Render
-
-This repository includes a [`render.yaml`](./render.yaml) Blueprint that provisions:
-1. A free **Render PostgreSQL** database (`employee-assistant-db`)
-2. A single **Python Web Service** (`ai-employee-assistant`) that builds the React frontend (`frontend/dist`) and serves both the UI and FastAPI APIs together
-
-### Steps
-1. Commit and push your latest changes to GitHub (`origin`).
-2. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint**.
-3. Connect your GitHub repository (`ai_employee_assistant`)—Render detects `render.yaml` automatically.
-4. When prompted for `GROQ_API_KEY`, paste your valid Groq API key and click **Apply**.
-5. Once deployed, open your Render service URL (e.g. `https://ai-employee-assistant.onrender.com`) and sign in with the seeded Admin or Normal User demo accounts.
